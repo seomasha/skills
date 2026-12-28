@@ -1,5 +1,5 @@
 {
   "name": "core",
-  "version": "0.11.0",
-  "description": "Project-agnostic tools: /ai-workflow-analyzer, /ai-slop, /council, /design-system, /explore, /model-advisor, /prompt-engineer, /qa, /pr-review, /spec, /create-tasks, /plan-task, /implement."
+  "version": "0.12.0",
+  "description": "Project-agnostic tools: /ai-workflow-analyzer, /ai-slop, /council, /design-system, /explore, /model-advisor, /prompt-engineer, /pr-review, /spec, /create-tasks, /plan-task, /implement, /qa."
 }

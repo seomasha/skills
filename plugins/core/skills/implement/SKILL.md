@@ -20,6 +20,7 @@ Follow this flow only, and start no other skill along the way. Write no product 
 Read the plan in `docs/plans/`, or where the project keeps plans, then the task with its comments, the spec, and `docs/agents/flow.md`, which names the tracker and the definition of done. The plan may exist only on the task's branch, so look there too. Read a ticket with the tracker's own tools. If they are not available, work from the plan, which has the criteria.
 
 - **The plan is a `draft`**: say so, and stop. It needs the user's approval first.
+- **There is a `## Test result` with the status `failed`**, in the plan, the task file or the ticket: this is a repair. Each failure (F1, F2) is one step, and they are the only steps left. A failure that already has a commit after the tested commit is built.
 - **There is no plan, and the task is S**: the task is the plan, with one step. If the task has no size, judge it: S is one or two files where the way to do it is clear.
 - **There is no plan, and the task is M or L**: suggest `/plan-task`, and stop.
 - **A blocker is not done**: say which one, and stop.
@@ -29,7 +30,7 @@ Read the plan in `docs/plans/`, or where the project keeps plans, then the task 
 ### 2. Prepare
 
 - **Tracked files have uncommitted changes**: show them, ask what to do, and wait. Never stash, commit or discard them on your own. Untracked files can stay.
-- **The task has a branch**: switch to it. Compare its commits with the steps in the plan. A step with a commit is built: check it as in step 4 instead of building it again, and continue at the first one without.
+- **The task has a branch**: switch to it. Compare its commits with the steps in the plan. A step with a commit is built: check it as in step 4 instead of building it again, and continue at the first one without. In a repair, the steps of the plan are done and need no new check.
 - **It has none**: fetch, then create it from the latest base branch. Take the base and the branch name from the project's instructions or from its recent branches. If neither settles it, use the default branch and `<task>-<slug>`.
 - **The base has moved since the plan's `Based on` commit, in files the plan touches**: if the plan still fits, go on. If not, say what changed, suggest `/plan-task`, and stop.
 
@@ -39,7 +40,7 @@ Then mark the task as in progress, in the tracker or in the task file's `Status`
 
 ### 3. Build
 
-Take the steps in order, one at a time, because they share a branch and build on each other. For each, launch one new `core:builder` agent and always set its model: `opus` if the plan says `Models: opus`, otherwise the model the step names. Without a plan, choose the weakest that will do it well, and tell the user which:
+Take the steps in order, one at a time, because they share a branch and build on each other. For each, launch one new `core:builder` agent and always set its model: `opus` if the plan says `Models: opus`, otherwise the model the step names. Without a plan, or in a repair, choose the weakest that will do it well, and tell the user which:
 
 | Model | For |
 |---|---|
@@ -47,7 +48,7 @@ Take the steps in order, one at a time, because they share a branch and build on
 | `sonnet` | Several files or layers, following a pattern the project has |
 | `opus` | A new pattern, or a mistake is costly: money, security, private data, stored data |
 
-Give it the path of the plan and the number of its step, the failures that were there before, and any change that an earlier step made to the plan. Do not retell the plan. Without a plan, give it the path of the task, or the whole ticket word for word, because it cannot open a tracker.
+Give it the path of the plan and the number of its step, the failures that were there before, and any change that an earlier step made to the plan. Do not retell the plan. Without a plan, give it the path of the task, or the whole ticket word for word, because it cannot open a tracker. In a repair, give it the number of the failure too, and tell it that its test must show that failure. Leave the test result as it is: only a new test changes it.
 
 ### 4. Check
 
@@ -75,6 +76,6 @@ In chat, give:
 - **Criteria**: each with its proof, and whether it holds.
 - **Commits**: one line each, with the model that built it.
 - **Changes to the plan**: each with its reason.
-- **Left to test**: what needs a person, a browser, an account or a secret.
+- **Left to test**: what needs a person, a browser, an account or a secret. Suggest `/qa` with the same task, which tests it as a user would.
 
 Leave out a part that has nothing to say. Never call something done that you did not see work.

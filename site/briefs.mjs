@@ -35,6 +35,17 @@ export default [
         ['Publish', 'Send the tasks out, blockers first.'],
       ],
       art: { scene: 'road', palette: 'teal', seed: 131 } },
+    { name: 'plan-task', plugin: 'core', title: 'Plan Task',
+      tagline: 'Know every step before the first line of code.',
+      brief: 'Takes one task and checks it against the code as it is today. You get a short plan with the files, the tests and a suggested model for each step.',
+      steps: [
+        ['Read', 'Take in the task, and stop if it is blocked.'],
+        ['Compare', 'Find where the task and the code disagree.'],
+        ['Write', 'Put the steps in order, each with its test.'],
+        ['Cold read', 'A fresh agent checks the bigger plans.'],
+        ['Approve', 'Say yes, and choose which models build it.'],
+      ],
+      art: { scene: 'marsh', palette: 'rose', seed: 142 } },
   ] },
   { title: 'Core', items: [
     { name: 'council', plugin: 'core', title: 'Council',
@@ -145,7 +156,7 @@ export default [
       art: { scene: 'marsh', palette: 'dusk', seed: 103 } },
     { name: 'cold-reader', plugin: 'core', title: 'Cold Reader',
       tagline: 'Finds the gaps you can no longer see.',
-      brief: 'Reads a spec or a set of tasks with no background, as if it had to build them alone. It reports each point where it would have to guess.',
+      brief: 'Reads a spec, a plan or a set of tasks with no background, as if it had to build them alone. It reports each point where it would have to guess.',
       steps: [
         ['Read', 'Take in the document and nothing else.'],
         ['Compare', 'Check it against the real code.'],

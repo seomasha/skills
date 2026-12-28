@@ -2,6 +2,10 @@
 
 My Claude Code marketplace. Only skills I wrote live here. Everything else is pulled from its own source (see [Third-party](#third-party)).
 
+Browse them all at [seomasha.github.io/skills](https://seomasha.github.io/skills/). `site/build.mjs` builds it on every push to `main`. A new skill or agent needs a short brief in `site/briefs.mjs`, or the build fails. Preview: `node site/build.mjs && open site/dist/index.html`.
+
+The idea-to-merge flow is being split into separate skills. Decisions and next steps: [main flow spec](docs/superpowers/specs/2026-12-28-main-flow-design.md).
+
 ## Install
 
 ```
@@ -16,7 +20,7 @@ Update: `/plugin update` (or `/plugin marketplace update smasetic`).
 
 | Plugin   | Skills                                                                                                                                                                                                                                                                                                                      | Scope                  |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| `core`   | `/ai-workflow-analyzer` audit MCPs/skills/hooks/plugins for redundancy, duplicates, scope, unused · `/ai-slop` score a website for vibe-coded tells (missing 404/privacy/robots/OG, placeholder copy, purple gradients) and generate the missing files · `/council <idea>` Believer, Skeptic, Investor argue in parallel, a Judge rules pursue / change / drop · `/design-system <company>` open the site in Chrome, extract computed colors/fonts/spacing/motion tokens + research UX principles, write design-system.md · `/model-advisor` cheapest model per plan task · `/prompt-engineer` · `/qa` click through a running app in Chrome like a first-time user, write QA-REPORT.md with severity-ranked bugs | user                   |
+| `core`   | `/ai-workflow-analyzer` audit MCPs/skills/hooks/plugins for redundancy, duplicates, scope, unused · `/ai-slop` score a website for vibe-coded tells (missing 404/privacy/robots/OG, placeholder copy, purple gradients) and generate the missing files · `/council <idea>` Believer, Skeptic, Investor argue in parallel, a Judge rules pursue / change / drop · `/design-system <company>` open the site in Chrome, extract computed colors/fonts/spacing/motion tokens + research UX principles, write design-system.md · `/explore <topic>` think any topic through, code or not: frame, open, close, challenge, land, with parallel `researcher` agents for the reading · `/model-advisor` cheapest model per plan task · `/prompt-engineer` · `/qa` click through a running app in Chrome like a first-time user, write QA-REPORT.md with severity-ranked bugs | user                   |
 | `linear` | `/ship-ticket` Linear ticket → branch → plan → parallel subagents → CI → PR → Linear update                                                                                                                                                                                                                                 | project (needs Linear) |
 
 ## CI: automated PR review

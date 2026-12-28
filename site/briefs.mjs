@@ -24,6 +24,17 @@ export default [
         ['Approve', 'Say yes, and the spec is ready to use.'],
       ],
       art: { scene: 'bridge', palette: 'gold', seed: 112 } },
+    { name: 'create-tasks', plugin: 'core', title: 'Create Tasks',
+      tagline: 'Cut the spec into pieces that ship one by one.',
+      brief: 'Splits an approved spec into small tasks, each with its own checks and a way to prove that it works. They go to Linear, Jira or plain files, ready for an agent to pick up.',
+      steps: [
+        ['Read', 'Take in the spec, the code and your settings.'],
+        ['Split', 'Give each task one result that works alone.'],
+        ['Agree', 'Change the list before anything is written.'],
+        ['Cold read', 'A fresh agent looks for guesses.'],
+        ['Publish', 'Send the tasks out, blockers first.'],
+      ],
+      art: { scene: 'road', palette: 'teal', seed: 131 } },
   ] },
   { title: 'Core', items: [
     { name: 'council', plugin: 'core', title: 'Council',
@@ -134,7 +145,7 @@ export default [
       art: { scene: 'marsh', palette: 'dusk', seed: 103 } },
     { name: 'cold-reader', plugin: 'core', title: 'Cold Reader',
       tagline: 'Finds the gaps you can no longer see.',
-      brief: 'Reads a spec with no background, as if it had to build it alone. It reports each point where it would have to guess.',
+      brief: 'Reads a spec or a set of tasks with no background, as if it had to build them alone. It reports each point where it would have to guess.',
       steps: [
         ['Read', 'Take in the document and nothing else.'],
         ['Compare', 'Check it against the real code.'],

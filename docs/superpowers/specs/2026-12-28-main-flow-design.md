@@ -1,6 +1,6 @@
 # Main flow: from idea to merged PR
 
-Status on 2026-12-28: phase 1 is built. Phases 2 to 8 are not designed yet.
+Status on 2026-12-28: phases 1 and 2 are built. Phases 3 to 8 are not designed yet.
 
 This is the handoff document for any person or agent who continues this work. It separates what Sead has decided from what is only proposed. Do not treat a proposal as a decision.
 
@@ -16,8 +16,8 @@ Once per task: **implement → test → pull request → review → merge**
 | # | Phase | Does | Leaves behind | State |
 |---|---|---|---|---|
 | 1 | Explore | Research and discuss the idea | Optional notes file | Built: `/explore` |
-| 2 | Spec | Turn the discussion and research into a specification | One spec file | Next |
-| 3 | Tasks | Split the spec into tasks | Tasks in the tracker, with blockers | Not started |
+| 2 | Spec | Turn the discussion and research into a specification | One spec file, `draft` or `approved` | Built: `/spec` |
+| 3 | Tasks | Split the spec into tasks | Tasks in the tracker, with blockers | Next |
 | 4 | Implement | Build one task | Commits on a branch | Not started |
 | 5 | Test | Check that the task works | Test result | `/qa` exists for web apps |
 | 6 | Pull request | Open one PR for the task | PR linked to the task | Not started |
@@ -31,31 +31,49 @@ Once per task: **implement → test → pull request → review → merge**
 3. **Each project names its own tracker** (Linear, Jira and so on). Local files are the fallback. Skills in this repo contain no rules that belong to one project.
 4. **Each skill is discussed with Sead on its own,** with real options, before anyone designs or writes it. Do not batch them.
 5. **`/explore` is independent.** It works for any topic, code or not, and starts no other skill. It may feed `/spec`, but `/spec` must also work without it.
-6. **Sead owns the skills.** `/explore` borrows ideas from superpowers brainstorming and Matt Pocock's grilling, but is written fresh and names neither. Decide for each later skill whether to own a step or call an existing skill.
+6. **Every skill change updates the website** in the same PR.
+7. **Sead owns the skills.** `/explore` borrows ideas from superpowers brainstorming and Matt Pocock's grilling, but is written fresh and names neither. Decide for each later skill whether to own a step or call an existing skill.
+8. **`/spec` asks only about gaps,** then writes `docs/spec/YYYY-MM-DD-<topic>.md`. A project can name another place in its instructions. It works with or without `/explore`.
+9. **A spec has two parts.** A product person can read the first part alone. The second part holds the technical decisions and a "What changes" section: each file, what changes in it, and before and after diagrams when a flow, a data model or a structure changes. It has no steps and no full code. The section names the commit it is based on. The checks and decisions are fixed, but `/implement` can change the file list with a reason. `/tasks` can use the list to see which tasks touch the same file.
+10. **A spec has numbered checks** (AC1, AC2) and a status, `draft` or `approved`. Sead approves it. Later phases refer to the checks by number.
+11. **A `cold-reader` agent checks each spec** with no background, and reports where it must guess. It is separate from `researcher`, because it finds gaps and does not answer questions.
 
 ## Proposed, not confirmed
 
-- Names: `/spec`, `/tasks`, `/implement`, `/open-pr`, `/merge`.
+- Names: `/tasks`, `/implement`, `/open-pr`, `/merge`.
 - A thin `/ship` skill that chains phases 4 to 8 for one task, built last.
-- Sead approves the spec, the tasks and the merge. The other phases run without a stop.
+- Sead approves the tasks and the merge. The other phases run without a stop.
 - Every phase reads and writes a file, a task or a PR, so a session can be cleared between phases or started at any phase.
 - A failed test or review sends the task back to Implement.
 - The project settings file: `docs/agents/flow.md` with tracker, base branch, check commands and project rules. A section in the project's `CLAUDE.md` is the alternative. Settle this with the first skill that needs it, probably `/tasks`.
-- An implementer agent for phase 4, and a reviewer that did not write the code for phase 7. The `researcher` agent already exists.
+- An implementer agent for phase 4, and a reviewer that did not write the code for phase 7. The `researcher` and `cold-reader` agents already exist. `/tasks` could use `cold-reader` to check that each task is clear on its own.
 
 ## How to build each skill
 
-Repeat this for one phase at a time, in flow order. `/spec` is next.
+Repeat this for one phase at a time, in flow order. `/tasks` is next.
 
-1. Read this file, `plugins/core/skills/explore/SKILL.md` as the style reference, and the existing material listed below.
+1. Read this file, `plugins/core/skills/explore/SKILL.md` and `plugins/core/skills/spec/SKILL.md` as the style reference, and the existing material listed below.
 2. Discuss it with Sead: three to five real options, with a recommendation, then small rounds of at most three questions.
 3. Show a short design in the chat and wait for a yes.
 4. If the skill needs more than a couple of files, write its plan with `superpowers:writing-plans` in `docs/superpowers/plans/`. Each skill gets its own plan, because each is designed separately.
 5. Write the skill, then run it in fresh sessions on real cases. Fix what fails and run it again.
-6. Update the version in `plugins/core/.claude-plugin/plugin.json`, both skill lists (that file and `.claude-plugin/marketplace.json`), the README, and `site/briefs.mjs` under "Main flow".
-7. Update the table and the decisions in this file.
+6. Update the version in `plugins/core/.claude-plugin/plugin.json`, both skill lists (that file and `.claude-plugin/marketplace.json`), and the README.
+7. Update the website, in the same PR as the skill. See "Update the website" below.
+8. Update the table and the decisions in this file.
 
-Existing material to read first:
+### Update the website
+
+The site is live at https://seomasha.github.io/skills/. A skill is not finished until the site shows it correctly.
+
+1. Add or edit the entry in `site/briefs.mjs`. A main flow skill goes under "Main flow", in flow order. An agent goes under "Agents".
+2. Write the text for people: a one-line `tagline`, a `brief` of two sentences, and four or five short `steps`. Do not copy text from `SKILL.md`.
+3. Pick a `scene`, a `palette` and a new `seed` for its picture. The choices are in `site/art.mjs`.
+4. When a skill changes what it does, change its brief too. When a skill is removed, remove its entry.
+5. Run `node site/build.mjs && open site/dist/index.html`, and look at the page. The build fails if a skill or agent has no entry, but it cannot tell when a brief is out of date.
+
+The merge to `main` publishes the site. Check the live page after the deploy.
+
+### Existing material to read first
 
 | Phase | Read |
 |---|---|

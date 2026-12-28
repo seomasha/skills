@@ -13,6 +13,17 @@ export default [
         ['Land', 'Get the notes, and save them if you want.'],
       ],
       art: { scene: 'beach', palette: 'dusk', seed: 4 } },
+    { name: 'spec', plugin: 'core', title: 'Spec',
+      tagline: 'Turn the idea into something anyone can build.',
+      brief: 'Collects what you already decided, asks only about what is missing, and writes it down in one file. The first half is for product people. The second half shows builders which files change, with before and after diagrams.',
+      steps: [
+        ['Gather', 'Pull together the talk, the notes and the code.'],
+        ['Fill', 'Answer only the questions still open.'],
+        ['Write', 'Get one file with numbered checks for done.'],
+        ['Cold read', 'A fresh agent finds what is still unclear.'],
+        ['Approve', 'Say yes, and the spec is ready to use.'],
+      ],
+      art: { scene: 'bridge', palette: 'gold', seed: 112 } },
   ] },
   { title: 'Core', items: [
     { name: 'council', plugin: 'core', title: 'Council',
@@ -121,5 +132,15 @@ export default [
         ['Admit', 'Say what could not be confirmed.'],
       ],
       art: { scene: 'marsh', palette: 'dusk', seed: 103 } },
+    { name: 'cold-reader', plugin: 'core', title: 'Cold Reader',
+      tagline: 'Finds the gaps you can no longer see.',
+      brief: 'Reads a spec with no background, as if it had to build it alone. It reports each point where it would have to guess.',
+      steps: [
+        ['Read', 'Take in the document and nothing else.'],
+        ['Compare', 'Check it against the real code.'],
+        ['Doubt', 'Look for words that can mean two things.'],
+        ['Report', 'List the gaps, worst first.'],
+      ],
+      art: { scene: 'city', palette: 'teal', seed: 121 } },
   ] },
 ]

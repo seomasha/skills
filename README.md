@@ -2,6 +2,10 @@
 
 My Claude Code marketplace. Only skills I wrote live here. Everything else is pulled from its own source (see [Third-party](#third-party)).
 
+Browse them all at [seomasha.github.io/skills](https://seomasha.github.io/skills/). `site/build.mjs` builds it on every push to `main`. A new skill or agent needs a short brief in `site/briefs.mjs`, or the build fails. Preview: `node site/build.mjs && open site/dist/index.html`.
+
+The idea-to-merge flow is being split into separate skills. Decisions and next steps: [main flow spec](docs/superpowers/specs/2026-12-28-main-flow-design.md).
+
 ## Install
 
 ```

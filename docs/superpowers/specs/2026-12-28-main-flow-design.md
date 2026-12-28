@@ -1,6 +1,6 @@
 # Main flow: from idea to merged PR
 
-Status on 2026-12-28: phases 1 to 4 are built. Phase 5, `/implement`, is next. Phases 5 to 9 are not designed yet.
+Status on 2026-12-28: phases 1 to 5 are built. Phase 6, Test, is next. Phases 6 to 9 are not designed yet.
 
 This is the handoff document for any person or agent who continues this work. It separates what Sead has decided from what is only proposed. Do not treat a proposal as a decision.
 
@@ -19,8 +19,8 @@ Once per task: **plan → implement → test → pull request → review → mer
 | 2 | Spec | Turn the discussion and research into a specification | One spec file, `draft` or `approved` | Built: `/spec` |
 | 3 | Tasks | Split the spec into tasks | Tasks in the tracker or in `docs/tasks/`, with blockers | Built: `/create-tasks` |
 | 4 | Plan | Write the full plan for one task, when someone picks it up. Optional for S tasks | `docs/plans/<task>.md`, committed on the task's branch | Built: `/plan-task` |
-| 5 | Implement | Build one task | Commits on the task's branch | Next: `/implement` |
-| 6 | Test | Check that the task works | Test result | `/qa` exists for web apps |
+| 5 | Implement | Build one task | Commits on the task's branch | Built: `/implement` |
+| 6 | Test | Check that the task works | Test result | Next. `/qa` exists for web apps |
 | 7 | Pull request | Open one PR for the task | PR linked to the task | Not started |
 | 8 | Review | Review the PR | Findings, then fixes | `/pr-review` exists |
 | 9 | Merge | Merge the PR, which ends the flow | Merged PR, closed task | Not started |
@@ -48,23 +48,28 @@ Once per task: **plan → implement → test → pull request → review → mer
 19. **Each step names one model** (`haiku`, `sonnet` or `opus`). When Sead approves the plan, they choose the recommended models or Opus for everything. The answer is the `Models` line at the top of the plan, and `/implement` must follow it.
 20. **`cold-reader` checks the plans of M and L tasks,** not S tasks. The plan copies the acceptance criteria, because that agent cannot open a tracker.
 
-Still open for `/implement`: how it works on an S task that has no plan, and who creates the branch then.
+21. **`/implement` coordinates and never writes code.** A new `builder` agent builds each step, in order, on the model the plan names. The main session checks each step before the next one starts: the red run, the test, the diff, the full tests and the commit. There is no reviewer agent per step, because Review is its own phase.
+22. **Spec-driven and test-first (SDD and TDD), always.** The spec decides over the task, the task over the plan. No product code comes before a failing test, and a builder never weakens a test. If what must be true has to change, Sead decides, and the spec is corrected first.
+23. **An S task needs no plan.** The task is then the plan with one step, and `/implement` creates the branch and picks the model. An M or L task without a plan goes back to `/plan-task`.
+24. **A small difference from the plan is recorded in the plan,** under "Changes during the build", in the same commit. A changed criterion, decision, interface or test meaning stops the build and goes to Sead.
+25. **A failed step goes back once to the same builder, then to a new one on `opus`, then to Sead.** One commit per step is the only progress record, so a build that stopped continues at the first step without a commit.
+26. **`/implement` ends with every command in the final check** and a proof for each criterion. The Test phase then uses the product like a real user. It marks the task as in progress and never closes it. It does not push.
 
 ## Proposed, not confirmed
 
-- Names: `/implement`, `/open-pr`, `/merge`.
+- Names: `/open-pr`, `/merge`.
 - A thin `/ship` skill that chains phases 4 to 9 for one task, built last.
 - Sead approves the merge. The phases between the approved plan and the merge run without a stop.
 - Every phase reads and writes a file, a task or a PR, so a session can be cleared between phases or started at any phase.
 - A failed test or review sends the task back to Implement.
 - More sections in `docs/agents/flow.md`: base branch and project rules.
-- An implementer agent for phase 5, and a reviewer that did not write the code for phase 8.
+- A reviewer that did not write the code, for phase 8.
 
 ## How to build each skill
 
-Repeat this for one phase at a time, in flow order. `/implement` is next.
+Repeat this for one phase at a time, in flow order. Test is next.
 
-1. Read this file, the `SKILL.md` of `explore`, `spec`, `create-tasks` and `plan-task` in `plugins/core/skills/` as the style reference, and the existing material listed below.
+1. Read this file, the `SKILL.md` of `explore`, `spec`, `create-tasks`, `plan-task` and `implement` in `plugins/core/skills/` as the style reference, and the existing material listed below.
 2. Discuss it with Sead: three to five real options, with a recommendation, then small rounds of at most three questions.
 3. Show a short design in the chat and wait for a yes.
 4. If the skill needs more than a couple of files, write its plan with `superpowers:writing-plans` in `docs/superpowers/plans/`. Each skill gets its own plan, because each is designed separately.
@@ -121,4 +126,5 @@ Then type `/core:<skill>`. For an automatic run, add `-p "<prompt>" --output-for
 - `/explore` has not been tested on saving its notes.
 - `/create-tasks` was tested on local files and on a fake Linear server. It has not published to a real Linear or Jira yet.
 - `/plan-task` was tested on local task files only. It has not read a real Linear or Jira ticket yet.
+- `/implement` was tested on small local projects only. It has not read a real Linear or Jira ticket, and the third try on `opus` has not happened in a test.
 - Test projects must be outside `~/.claude`, because Claude Code blocks file writes there.

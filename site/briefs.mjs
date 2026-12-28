@@ -46,6 +46,17 @@ export default [
         ['Approve', 'Say yes, and choose which models build it.'],
       ],
       art: { scene: 'marsh', palette: 'rose', seed: 142 } },
+    { name: 'implement', plugin: 'core', title: 'Implement',
+      tagline: 'Build the task, and prove every step.',
+      brief: 'Takes an approved plan and builds it one step at a time, with a new agent for each. No code is written before a test that fails, and no step counts until it is checked.',
+      steps: [
+        ['Read', 'Take in the plan, and stop if it is not ready.'],
+        ['Prepare', 'Get the branch, and see which tests already fail.'],
+        ['Build', 'One agent per step: failing test, then the code.'],
+        ['Check', 'Compare each step with the plan and the spec.'],
+        ['Finish', 'See the proof for every promise in the task.'],
+      ],
+      art: { scene: 'city', palette: 'lime', seed: 153 } },
   ] },
   { title: 'Core', items: [
     { name: 'council', plugin: 'core', title: 'Council',
@@ -164,5 +175,15 @@ export default [
         ['Report', 'List the gaps, worst first.'],
       ],
       art: { scene: 'city', palette: 'teal', seed: 121 } },
+    { name: 'builder', plugin: 'core', title: 'Builder',
+      tagline: 'One step, one failing test, one commit.',
+      brief: 'Does the building for Implement. It works on a single step of the plan, starts with the test, and would rather say it is stuck than force a pass.',
+      steps: [
+        ['Red', 'Write the test and watch it fail.'],
+        ['Green', 'Write the least code that makes it pass.'],
+        ['Clean', 'Tidy up while the tests stay green.'],
+        ['Report', 'Commit, and show what really happened.'],
+      ],
+      art: { scene: 'bridge', palette: 'night', seed: 164 } },
   ] },
 ]

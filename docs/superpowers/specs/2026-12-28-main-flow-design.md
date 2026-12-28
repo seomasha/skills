@@ -1,6 +1,6 @@
 # Main flow: from idea to merged PR
 
-Status on 2026-12-28: phases 1 to 3 are built. Phase 4, `/plan-task`, is agreed in outline and is next. Phases 5 to 9 are not designed yet.
+Status on 2026-12-28: phases 1 to 4 are built. Phase 5, `/implement`, is next. Phases 5 to 9 are not designed yet.
 
 This is the handoff document for any person or agent who continues this work. It separates what Sead has decided from what is only proposed. Do not treat a proposal as a decision.
 
@@ -18,8 +18,8 @@ Once per task: **plan → implement → test → pull request → review → mer
 | 1 | Explore | Research and discuss the idea | Optional notes file | Built: `/explore` |
 | 2 | Spec | Turn the discussion and research into a specification | One spec file, `draft` or `approved` | Built: `/spec` |
 | 3 | Tasks | Split the spec into tasks | Tasks in the tracker or in `docs/tasks/`, with blockers | Built: `/create-tasks` |
-| 4 | Plan | Write the full plan for one task, when someone picks it up. Optional for S tasks | A local file, `docs/plans/<task>.md` | Next: `/plan-task` |
-| 5 | Implement | Build one task | Commits on a branch | Not started |
+| 4 | Plan | Write the full plan for one task, when someone picks it up. Optional for S tasks | `docs/plans/<task>.md`, committed on the task's branch | Built: `/plan-task` |
+| 5 | Implement | Build one task | Commits on the task's branch | Next: `/implement` |
 | 6 | Test | Check that the task works | Test result | `/qa` exists for web apps |
 | 7 | Pull request | Open one PR for the task | PR linked to the task | Not started |
 | 8 | Review | Review the PR | Findings, then fixes | `/pr-review` exists |
@@ -43,35 +43,28 @@ Once per task: **plan → implement → test → pull request → review → mer
 14. **Sead approves twice in `/create-tasks`:** the list before the tasks are written, and again before anything goes to a tracker. Blockers become real links there, and the local drafts are deleted after publishing.
 15. **The project settings live in `docs/agents/flow.md`,** with a one-line link from `CLAUDE.md`. Today it holds the tracker and the shared definition of done. A later skill adds a section only when it needs one.
 16. **The full plan is a separate phase, `/plan-task`,** because a ticket can wait for weeks and the code changes in that time. It is optional for S tasks. It is not named `/plan`, because Claude Code already has that command. `/create-tasks` has its name for the same reason.
-17. **The plan is a local file that git ignores,** `docs/plans/<task>.md`. The ticket and the PR are the lasting record. The cost: a teammate or another computer cannot see the plan.
+17. **The plan is committed,** as `docs/plans/<task>.md`. `/plan-task` creates the task's branch from the latest base, and commits the plan there after Sead approves it. It reaches `main` in the same PR as the code, and stays there after the merge, like a spec. The cost: an agent may later read an old plan as if it were current, so the plan names the commit it is based on. This replaces the earlier decision to keep plans out of git.
+18. **The plan fixes the tests and the interfaces, not all the code.** Each step has the full failing test, the commands and the expected results. Other code appears only where a good builder could reasonably write it another way and be wrong. The skill runs existing commands before it writes them down, but does not build the new code.
+19. **Each step names one model** (`haiku`, `sonnet` or `opus`). When Sead approves the plan, they choose the recommended models or Opus for everything. The answer is the `Models` line at the top of the plan, and `/implement` must follow it.
+20. **`cold-reader` checks the plans of M and L tasks,** not S tasks. The plan copies the acceptance criteria, because that agent cannot open a tracker.
+
+Still open for `/implement`: how it works on an S task that has no plan, and who creates the branch then.
 
 ## Proposed, not confirmed
 
 - Names: `/implement`, `/open-pr`, `/merge`.
 - A thin `/ship` skill that chains phases 4 to 9 for one task, built last.
-- Sead approves the plan and the merge. The other phases after `/create-tasks` run without a stop.
+- Sead approves the merge. The phases between the approved plan and the merge run without a stop.
 - Every phase reads and writes a file, a task or a PR, so a session can be cleared between phases or started at any phase.
 - A failed test or review sends the task back to Implement.
 - More sections in `docs/agents/flow.md`: base branch and project rules.
 - An implementer agent for phase 5, and a reviewer that did not write the code for phase 8.
 
-### Outline for `/plan-task`
-
-Sead agreed to this outline on 2026-12-28. The details still need their own discussion.
-
-1. Sead types `/plan-task HRA-15`, or gives a local task file.
-2. It reads the ticket, its blockers, the linked spec and the code as it is today. It stops if a blocker is still open.
-3. It compares the ticket with the code and asks only about gaps, so it also works for tickets that a person wrote.
-4. It writes the full plan: exact files, ordered steps, key code, a failing test before each change, and commands with expected results.
-5. Sead approves the plan. `/implement` then follows it, in a clean session if wanted. An S task can go to `/implement` without a plan.
-
-Still open: how `/implement` works without a plan, whether the plan names a model for each step (see `/model-advisor`), who adds `docs/plans/` to `.gitignore`, and when an old plan is deleted.
-
 ## How to build each skill
 
-Repeat this for one phase at a time, in flow order. `/plan-task` is next.
+Repeat this for one phase at a time, in flow order. `/implement` is next.
 
-1. Read this file, the `SKILL.md` of `explore`, `spec` and `create-tasks` in `plugins/core/skills/` as the style reference, and the existing material listed below.
+1. Read this file, the `SKILL.md` of `explore`, `spec`, `create-tasks` and `plan-task` in `plugins/core/skills/` as the style reference, and the existing material listed below.
 2. Discuss it with Sead: three to five real options, with a recommendation, then small rounds of at most three questions.
 3. Show a short design in the chat and wait for a yes.
 4. If the skill needs more than a couple of files, write its plan with `superpowers:writing-plans` in `docs/superpowers/plans/`. Each skill gets its own plan, because each is designed separately.
@@ -127,4 +120,5 @@ Then type `/core:<skill>`. For an automatic run, add `-p "<prompt>" --output-for
 - `/ship-ticket` writes plans to `docs/superpowers/specs/`, but `/model-advisor` looks in `docs/superpowers/plans/`.
 - `/explore` has not been tested on saving its notes.
 - `/create-tasks` was tested on local files and on a fake Linear server. It has not published to a real Linear or Jira yet.
+- `/plan-task` was tested on local task files only. It has not read a real Linear or Jira ticket yet.
 - Test projects must be outside `~/.claude`, because Claude Code blocks file writes there.

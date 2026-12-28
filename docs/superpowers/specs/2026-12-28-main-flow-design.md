@@ -1,6 +1,6 @@
 # Main flow: from idea to merged PR
 
-Status on 2026-12-28: phases 1 to 5 are built. Phase 6, Test, is next. Phases 6 to 9 are not designed yet.
+Status on 2026-12-28: phases 1 to 6 are built. Phase 7, Pull request, is next. Phases 7 to 9 are not designed yet.
 
 This is the handoff document for any person or agent who continues this work. It separates what Sead has decided from what is only proposed. Do not treat a proposal as a decision.
 
@@ -20,8 +20,8 @@ Once per task: **plan → implement → test → pull request → review → mer
 | 3 | Tasks | Split the spec into tasks | Tasks in the tracker or in `docs/tasks/`, with blockers | Built: `/create-tasks` |
 | 4 | Plan | Write the full plan for one task, when someone picks it up. Optional for S tasks | `docs/plans/<task>.md`, committed on the task's branch | Built: `/plan-task` |
 | 5 | Implement | Build one task | Commits on the task's branch | Built: `/implement` |
-| 6 | Test | Check that the task works | Test result | Next. `/qa` exists for web apps |
-| 7 | Pull request | Open one PR for the task | PR linked to the task | Not started |
+| 6 | Test | Check that the task works | `## Test result` in the plan, committed on the task's branch | Built: `/qa` |
+| 7 | Pull request | Open one PR for the task | PR linked to the task | Next |
 | 8 | Review | Review the PR | Findings, then fixes | `/pr-review` exists |
 | 9 | Merge | Merge the PR, which ends the flow | Merged PR, closed task | Not started |
 
@@ -55,21 +55,28 @@ Once per task: **plan → implement → test → pull request → review → mer
 25. **A failed step goes back once to the same builder, then to a new one on `opus`, then to Sead.** One commit per step is the only progress record, so a build that stopped continues at the first step without a commit.
 26. **`/implement` ends with every command in the final check** and a proof for each criterion. The Test phase then uses the product like a real user. It marks the task as in progress and never closes it. It does not push.
 
+27. **`/qa` is the Test phase, in two parts.** With a task it tests that task: first the agent, then Sead by hand. With a URL, a flow or nothing it still tests a whole web app and writes `QA-REPORT.md`. The agent goes first, so that Sead spends no time on a build that already failed.
+28. **A new `tester` agent tests,** and is not shown the plan or the changes. It uses the product through the browser, commands or requests, proves each criterion, tries to break it, and looks at the nearest existing features. It changes no code. "Felt wrong" notes never fail the test.
+29. **Sead's part is on by default.** They get short numbered steps and answer "all good", "3 failed: what I saw" or "skip". A skip is recorded as "not tested by a person". A later `/ship` must stop there and wait.
+30. **The agent uses the project's own Playwright if it has it, otherwise Chrome.** Its scripts are thrown away, and it never installs Playwright. Permanent tests belong to `/implement`.
+31. **The result is committed as `## Test result` in the plan** and names the tested commit. A task without a plan uses the task file or a ticket comment. Screenshots stay in a local `qa-screens/<task>/`, out of git, so the Pull request phase must decide how to show them.
+32. **A failure goes back to `/implement`,** which treats each recorded failure as a step: a failing test, a fix, a commit. Then `/qa` tests every criterion again, and Sead repeats only the steps that failed or that a fix touches. A broken command in the definition of done is a failure. Behaviour that no criterion settles is a question for Sead, not a failure.
+
 ## Proposed, not confirmed
 
 - Names: `/open-pr`, `/merge`.
 - A thin `/ship` skill that chains phases 4 to 9 for one task, built last.
-- Sead approves the merge. The phases between the approved plan and the merge run without a stop.
+- Sead approves the merge. The phases between the approved plan and the merge run without a stop, except for Sead's own test in `/qa`.
 - Every phase reads and writes a file, a task or a PR, so a session can be cleared between phases or started at any phase.
-- A failed test or review sends the task back to Implement.
+- A failed review sends the task back to Implement.
 - More sections in `docs/agents/flow.md`: base branch and project rules.
 - A reviewer that did not write the code, for phase 8.
 
 ## How to build each skill
 
-Repeat this for one phase at a time, in flow order. Test is next.
+Repeat this for one phase at a time, in flow order. Pull request is next.
 
-1. Read this file, the `SKILL.md` of `explore`, `spec`, `create-tasks`, `plan-task` and `implement` in `plugins/core/skills/` as the style reference, and the existing material listed below.
+1. Read this file, the `SKILL.md` of `explore`, `spec`, `create-tasks`, `plan-task`, `implement` and `qa` in `plugins/core/skills/` as the style reference, and the existing material listed below.
 2. Discuss it with Sead: three to five real options, with a recommendation, then small rounds of at most three questions.
 3. Show a short design in the chat and wait for a yes.
 4. If the skill needs more than a couple of files, write its plan with `superpowers:writing-plans` in `docs/superpowers/plans/`. Each skill gets its own plan, because each is designed separately.
@@ -117,7 +124,7 @@ The merge to `main` publishes the site. Check the live page after the deploy.
 claude --plugin-dir /path/to/skills/plugins/core
 ```
 
-Then type `/core:<skill>`. For an automatic run, add `-p "<prompt>" --output-format stream-json --verbose` and check which tools and agents it used.
+Then type `/core:<skill>`. For an automatic run, add `-p "<prompt>" --output-format stream-json --verbose` and check which tools and agents it used. Such a run does not exit while a server it started is alive, and `/qa` leaves one running for the user's part. Set a time limit, and stop that server yourself.
 
 ## Known loose ends
 
@@ -127,4 +134,5 @@ Then type `/core:<skill>`. For an automatic run, add `-p "<prompt>" --output-for
 - `/create-tasks` was tested on local files and on a fake Linear server. It has not published to a real Linear or Jira yet.
 - `/plan-task` was tested on local task files only. It has not read a real Linear or Jira ticket yet.
 - `/implement` was tested on small local projects only. It has not read a real Linear or Jira ticket, and the third try on `opus` has not happened in a test.
+- `/qa` was tested on a small web app in Chrome and a command line tool. It has not used a project's own Playwright, written to a real ticket, or tested an L task on `opus`.
 - Test projects must be outside `~/.claude`, because Claude Code blocks file writes there.

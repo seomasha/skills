@@ -106,7 +106,7 @@ Leave out a part that has nothing to say. **Passed** means that every criterion 
 
 Commit only the file that holds the result, in the project's commit style, together with any spec or task file the user agreed to change. A task file that is not tracked stays that way. Stop what you started, and nothing else. Never close the task.
 
-In chat, give the status, each failure in one line, what was not tested, what felt wrong, and the screenshot folder. If it failed, suggest `/implement` with the same task, which fixes the recorded failures. After that, `/qa` tests everything again.
+In chat, give the status, each failure in one line, what was not tested, what felt wrong, and the screenshot folder. If it failed, suggest `/implement` with the same task, which fixes the recorded failures. After that, `/qa` tests everything again. If it passed, suggest `/open-pr`.
 
 ## A whole app
 

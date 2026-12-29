@@ -1,6 +1,6 @@
 # Main flow: from idea to merged PR
 
-Status on 2026-12-28: phases 1 to 6 are built. Phase 7, Pull request, is next. Phases 7 to 9 are not designed yet.
+Status on 2026-12-28: phases 1 to 7 are built. Phase 8, Review, is next. Phases 8 and 9 are not designed yet.
 
 This is the handoff document for any person or agent who continues this work. It separates what Sead has decided from what is only proposed. Do not treat a proposal as a decision.
 
@@ -21,8 +21,8 @@ Once per task: **plan → implement → test → pull request → review → mer
 | 4 | Plan | Write the full plan for one task, when someone picks it up. Optional for S tasks | `docs/plans/<task>.md`, committed on the task's branch | Built: `/plan-task` |
 | 5 | Implement | Build one task | Commits on the task's branch | Built: `/implement` |
 | 6 | Test | Check that the task works | `## Test result` in the plan, committed on the task's branch | Built: `/qa` |
-| 7 | Pull request | Open one PR for the task | PR linked to the task | Next |
-| 8 | Review | Review the PR | Findings, then fixes | `/pr-review` exists |
+| 7 | Pull request | Open one PR for the task and wait for CI | PR linked to the task | Built: `/open-pr` |
+| 8 | Review | Review the PR | Findings, then fixes | Next. `/pr-review` exists |
 | 9 | Merge | Merge the PR, which ends the flow | Merged PR, closed task | Not started |
 
 ## Decided
@@ -62,9 +62,19 @@ Once per task: **plan → implement → test → pull request → review → mer
 31. **The result is committed as `## Test result` in the plan** and names the tested commit. A task without a plan uses the task file or a ticket comment. Screenshots stay in a local `qa-screens/<task>/`, out of git, so the Pull request phase must decide how to show them.
 32. **A failure goes back to `/implement`,** which treats each recorded failure as a step: a failing test, a fix, a commit. Then `/qa` tests every criterion again, and Sead repeats only the steps that failed or that a fix touches. A broken command in the definition of done is a failure. Behaviour that no criterion settles is a question for Sead, not a failure.
 
+33. **`/open-pr` is the Pull request phase.** It needs a current test result: `passed` gives a normal PR, `incomplete` gives a draft, and anything else stops. If Sead skipped their part of the test, the PR says "not tested by a person".
+34. **It runs without a stop.** Sead does not approve the PR text first, because starting the command is the approval. It stops only for a problem.
+35. **It checks before it pushes,** because a push publishes: conflicts, the project's own checks, commit messages, and secrets or private data in every commit and screenshot. The deep security check (login, injection, unsafe input) belongs to Review.
+36. **It fixes nothing.** A failed check, on this computer or in CI, is recorded as a failure in the test result. Then `/implement` repairs it, `/qa` tests again, and `/open-pr` updates the same PR.
+37. **The project's PR template comes first.** The skill's own text is the fallback. The acceptance criteria are always in the PR, because `/pr-review` measures the code against the PR text.
+38. **Screenshots are uploaded with `gh --attach`,** so they stay out of git. In a public repo they are public.
+39. **It moves the ticket to review only after the checks pass,** and never closes it. It works with GitHub only, like `/pr-review`.
+40. **Installing hooks is not part of this phase,** because it happens once per project. `/open-pr` uses the hooks a project has and never skips one.
+
 ## Proposed, not confirmed
 
-- Names: `/open-pr`, `/merge`.
+- Name: `/merge`.
+- A setup skill that runs once per project: lint and format hooks, checks for commit messages and PR text, a secret scanner, a PR template, and Claude hooks that block dangerous actions. Not designed yet.
 - A thin `/ship` skill that chains phases 4 to 9 for one task, built last.
 - Sead approves the merge. The phases between the approved plan and the merge run without a stop, except for Sead's own test in `/qa`.
 - Every phase reads and writes a file, a task or a PR, so a session can be cleared between phases or started at any phase.
@@ -74,9 +84,9 @@ Once per task: **plan → implement → test → pull request → review → mer
 
 ## How to build each skill
 
-Repeat this for one phase at a time, in flow order. Pull request is next.
+Repeat this for one phase at a time, in flow order. Review is next.
 
-1. Read this file, the `SKILL.md` of `explore`, `spec`, `create-tasks`, `plan-task`, `implement` and `qa` in `plugins/core/skills/` as the style reference, and the existing material listed below.
+1. Read this file, the `SKILL.md` of `explore`, `spec`, `create-tasks`, `plan-task`, `implement`, `qa` and `open-pr` in `plugins/core/skills/` as the style reference, and the existing material listed below.
 2. Discuss it with Sead: three to five real options, with a recommendation, then small rounds of at most three questions.
 3. Show a short design in the chat and wait for a yes.
 4. If the skill needs more than a couple of files, write its plan with `superpowers:writing-plans` in `docs/superpowers/plans/`. Each skill gets its own plan, because each is designed separately.
@@ -135,4 +145,5 @@ Then type `/core:<skill>`. For an automatic run, add `-p "<prompt>" --output-for
 - `/plan-task` was tested on local task files only. It has not read a real Linear or Jira ticket yet.
 - `/implement` was tested on small local projects only. It has not read a real Linear or Jira ticket, and the third try on `opus` has not happened in a test.
 - `/qa` was tested on a small web app in Chrome and a command line tool. It has not used a project's own Playwright, written to a real ticket, or tested an L task on `opus`.
+- `/open-pr` was tested on a private GitHub repo with local task files. It has not moved a real Linear or Jira ticket, met a project's own hooks or secret scanner, or run a check again after an outside failure.
 - Test projects must be outside `~/.claude`, because Claude Code blocks file writes there.

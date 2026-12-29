@@ -37,6 +37,10 @@ Then add this to `~/.claude/settings.json`:
 "statusLine": { "type": "command", "command": "bash ~/.claude/statusline-command.sh" }
 ```
 
+## Global instructions
+
+[`docs/global-CLAUDE.md`](docs/global-CLAUDE.md) is a copy of my `~/.claude/CLAUDE.md`: how Claude saves each session to my notes, runs a retro, builds, plans and writes to me. Change the vault path (`~/obsidian`) before you use it.
+
 ## CI: automated PR review
 
 `.github/workflows/pr-review.yml` is a reusable workflow that runs `/core:pr-review` in GitHub Actions via [claude-code-action](https://github.com/anthropics/claude-code-action) on your Claude Max/Pro token and posts one review as `github-actions[bot]`. It never blocks a merge.

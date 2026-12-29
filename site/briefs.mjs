@@ -189,6 +189,16 @@ export default [
         ['Hear it again', 'Read the same point in plain words.'],
       ],
       art: { scene: 'road', palette: 'lime', seed: 231 } },
+    { name: 'ascii-diagram', plugin: 'core', title: 'ASCII Diagram',
+      tagline: 'A picture that fits anywhere text does.',
+      brief: 'Draws a flow, a system or a conversation between services in plain text, for a terminal, a README or a code comment. A script checks that every line meets before you see it.',
+      steps: [
+        ['Read', 'Look at the real code or notes first.'],
+        ['Choose', 'Pick the shape that answers your question.'],
+        ['Draw', 'Lay out the boxes, arrows and labels.'],
+        ['Check', 'Find and fix every crooked line.'],
+      ],
+      art: { scene: 'beach', palette: 'teal', seed: 242 } },
   ] },
   { title: 'Linear', items: [
     { name: 'ship-ticket', plugin: 'linear', title: 'Ship Ticket',

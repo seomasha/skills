@@ -1,93 +1,94 @@
 ---
 name: ai-workflow-analyzer
-description: Use when the user runs /ai-workflow-analyzer to check whether their Claude Code setup (MCPs, agents, skills, hooks, CLAUDE.md, rules, plugins) is redundant, duplicated, mis-scoped, or under-used for the current project.
+description: Finds unused, duplicate, misplaced and costly Claude Code tools (plugins, skills, agents, MCP servers, hooks, instructions), and suggests marketplace plugins that fit the project.
 disable-model-invocation: true
 allowed-tools: Read Glob Grep Bash
 ---
 
 # AI Workflow Analyzer
 
-Inventory every Claude Code extension visible from the current project, then report what is redundant, duplicated, mis-scoped, or worth enabling. Report only. Never edit config.
+Compare what each Claude Code tool costs with how much it is used, then report what to turn off, move, enable or install. Report only. Never edit config and never install anything.
 
-## Step 1: Inventory
-
-Collect from both scopes. Record `name`, `scope` (user/project/plugin), `path`, and a one-line purpose (from frontmatter `description` or first heading).
-
-| Kind | User scope | Project scope |
-|------|-----------|---------------|
-| Skills | `~/.claude/skills/*/SKILL.md`, `~/.claude/commands/*.md` | `.claude/skills/*/SKILL.md`, `.claude/commands/*.md` |
-| Agents | `~/.claude/agents/*.md` | `.claude/agents/*.md` |
-| Hooks | `~/.claude/settings.json` → `hooks` | `.claude/settings.json`, `.claude/settings.local.json` → `hooks` |
-| CLAUDE.md | `~/.claude/CLAUDE.md` | `./CLAUDE.md`, `./**/CLAUDE.md`, `.claude/CLAUDE.md` |
-| Rules | — | `.claude/rules/*.md` |
-| MCPs | `~/.claude.json` → `mcpServers` and `projects[<cwd>].mcpServers` | `.mcp.json` |
-| Plugins | `~/.claude/settings.json` → `enabledPlugins` (true/false) | `.claude/settings.json` → `enabledPlugins` |
-
-Plugin contents: `~/.claude/plugins/installed_plugins.json` gives `installPath`; list `<installPath>/skills/*/SKILL.md`, `agents/*.md`, `hooks/`, `.mcp.json`.
-
-## Step 1b: Usage
-
-Skills: `~/.claude.json` → `skillUsage` has `{ "<name>": { usageCount, lastUsedAt } }` (plugin skills keyed `plugin:skill`, epoch ms). A skill absent from the map has never been invoked.
+## Step 1: Collect the data
 
 ```bash
-python3 -c "import json,datetime;u=json.load(open('$HOME/.claude.json'))['skillUsage'];[print(k,v['usageCount'],datetime.date.fromtimestamp(v['lastUsedAt']/1000)) for k,v in sorted(u.items())]"
+node "${CLAUDE_SKILL_DIR}/inventory.mjs"
 ```
 
-Agents and MCP servers are not tracked there — grep session transcripts and take the newest matching file's mtime as last-used:
+Run it from the project folder. It takes about 30 seconds, because it checks every MCP server. It prints plugins, skills, commands, agents, MCP servers and always-loaded instructions, with cost and use. If it prints a WARNING, that part is missing: say so in the report, and do not call those items unused.
 
-```bash
-cd ~/.claude/projects
-# agents          grep -l '"subagent_type":"NAME"' */*.jsonl
-# mcp servers     grep -l '"name":"mcp__SERVER__' */*.jsonl
-# last used       ... | xargs ls -t | head -1 | xargs stat -f '%Sm'
-```
+How to read it:
 
-Hooks, CLAUDE.md, and rules leave no usage trace — never classify them as unused; judge by relevance only.
+- **Tokens per session** is the most an item can add to every session. Claude Code can shorten long skill lists, so the real number can be lower.
+- **MCP servers** show no token cost, because it depends on how Claude Code loads their tools. Do not guess one.
+- **Activity counter** is Claude Code's own count, and it includes hooks. Use it only as "zero" or "not zero".
+- **Agent runs, MCP calls and projects** cover only the period on the "Transcripts" line, because Claude Code deletes old transcripts. For these, write "no use since <date>", not "never used".
+- **Projects** counts folders, so a git worktree counts as one more project. A used skill with 0 projects was last used before that period: do not guess where.
+- The last MCP table lists calls to servers with another name. Before you call a server unused, check whether it is there under an old name.
 
-Thresholds: 0 matches = **never used**; last use > 90 days = **stale**.
+The script does not cover hooks. Read the `hooks` key in `~/.claude/settings.json`, `.claude/settings.json` and `.claude/settings.local.json`. Hooks, instructions and language servers leave no trace of use, so never call them unused.
 
 ## Step 2: Understand the project
 
-Read `./CLAUDE.md`, `package.json` / `pyproject.toml` / `Cargo.toml` / `go.mod`, and top-level dirs. Note stack, hosting (Vercel/Cloudflare/Supabase/etc.), and tooling (git hosting, issue tracker, test framework). This is the ground truth for "relevant to this project".
+Read `CLAUDE.md`, the package files (`package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`), the CI workflows, the deploy files (`vercel.json`, `.vercel/`, `railway.json`, `wrangler.toml`, `Dockerfile`), `.mcp.json`, the names in `.env.example`, and the git remote. Never read `.env`.
 
-## Step 3: Classify
+Write down each service, framework and language, with the file that proves it.
 
-For every item decide exactly one:
+## Step 3: Look for missing plugins
 
-- **Redundant** — irrelevant to this project's stack (e.g. Supabase plugin in a project with no Supabase).
-- **Duplicate** — overlaps another item's workflow. Compare descriptions + trigger phrases; same verb + same object = duplicate (e.g. two "grill" skills, `tdd` vs `superpowers:test-driven-development`, a user hook and a plugin hook doing the same thing). Name the pair and pick which to keep.
-- **Mis-scoped** — user-scoped but only this project uses it → should be project-scoped; project-scoped but stack-agnostic → should be user-scoped.
-- **Enable** — installed but disabled plugin, or disabled MCP, that matches the project's stack.
-- **Remove** — never used or stale (Step 1b) AND not relevant to any project the user has (`~/.claude.json` → `projects` keys show them all). Never used but relevant → list under Unused instead, not Remove.
-- **Keep** — relevant, unique, correctly scoped. Do not list these.
+Search the marketplaces for each service, framework and language from Step 2, all in one call:
 
-Scoping rule: project-agnostic process (writing, planning, review, wiki) → user. Stack/tool-specific (framework, hosting, DB, tracker) → project or plugin toggled per project.
+```bash
+node "${CLAUDE_SKILL_DIR}/inventory.mjs" --find vercel supabase typescript
+```
 
-## Step 4: Report
+- Installed and enabled: nothing to suggest.
+- Installed but disabled: put it under Enable.
+- Not installed: suggest it only if the plugin is made for that service and the project really uses the service. A result that only mentions the word is not a match.
+- Prefer `claude-plugins-official`. For any other marketplace, say that it is third-party and the user must check it first.
+- Suggest at most 5, best first. Leave out a plugin that repeats a tool the user already has.
 
-Output only this, nothing else:
+## Step 4: Classify
+
+Put each item in one group, the first that fits. Items that are fine do not go in the report.
+
+- **Turn off**: it costs tokens in every session, and it has no use, or its last use is more than 90 days ago. If another project needs it, say "keep it only in that project".
+- **Duplicate**: two items do the same job. Compare what they do, not only their names. Name the one to keep.
+- **Move**: a user-level item that only one project uses goes to that project. A project-level item that fits any project goes to user level.
+- **Enable**: installed but disabled, and it fits this project.
+- **Unused, no cost**: never used, but it adds no tokens.
+
+A plugin can have unused skills and a busy MCP server. Then the plugin is used: report the cost of its skills, and do not say to remove it.
+
+## Step 5: Report
+
+Output only this. Write "none" for an empty group.
 
 ```
-## Redundant for this project
-- <name> (<scope>, <kind>) — why
+**<total> tokens load in every session. Turning off the items below saves up to <sum>.**
+Agent and MCP use is known since <date>. Skill use goes back further.
+
+## Turn off
+| Item | Tokens per session | Uses | Last use | Why |
 
 ## Duplicates
-- <A> vs <B> — overlap; keep <X> because <reason>
+- <A> and <B>: <the shared job>. Keep <X> because <reason>.
 
-## Mis-scoped
-- <name>: <current scope> → <suggested scope> — why
+## Move
+- <item>: <from> to <to>, because <reason>
 
-## Enable for this project
-- <plugin/mcp> — why it fits
+## Enable
+- <plugin>: <why it fits, with the file that proves it>
 
-## Unused / stale
-- <name> (<scope>, <kind>) — never used | last used <date>
+## Install
+- <plugin@marketplace>: this project uses <service> (<file>). It adds <what>.
+  `claude plugin install <plugin@marketplace> --scope project`
 
-## Safe to remove
-- <name> (<scope>, <kind>) — <path> — never used | last used <date>; no project needs it
+## Unused, no cost
+- <item>, <item>
 
-## Suggested settings
-enabledPlugins: { ... }   # only entries that change
+## Settings to change
+<only the enabledPlugins entries that change, as JSON>
 ```
 
-Empty section → write "none". Do not apply changes; the user decides.
+The user decides what to change.

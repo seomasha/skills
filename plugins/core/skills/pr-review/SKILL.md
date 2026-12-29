@@ -168,7 +168,7 @@ Already raised by @login: …
 
 When a criterion is not proven, use `<details open>`.
 
-After posting, say what comes next. Findings: `/implement` with the task repairs them, then `/qa`, `/open-pr`, and a re-review. No findings: a person looks at the places above, or the PR can be merged. Never merge or approve it.
+After posting, say what comes next. Findings: `/implement` with the task repairs them, then `/qa`, `/open-pr`, and a re-review. No findings: a person looks at the places above, or the PR can be merged. If a `/retro` skill is installed, suggest it with the task for after the merge. Never merge or approve it.
 
 ## 6. Re-review
 

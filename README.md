@@ -90,11 +90,11 @@ brainstorming → writing-plans → subagent-driven-development → verification
 | Review a branch against repo standards + original spec | `code-review`                                                                    |
 | Human-only steps (dashboards, secrets)                 | `wizard`                                                                         |
 | Prose                                                  | `writing-fragments` → `writing-beats` → `writing-shape`                          |
-| After a session                                        | `retro`                                                                          |
+| After a PR is merged and the task is complete          | `retro` (needs `writing-for-agents`)                                             |
 | Not sure which                                         | `ask-matt`                                                                       |
 
 Typical chain: `/grill-me` → `to-tickets` → per ticket `/ship-ticket` (superpowers runs inside) → `code-review` → `retro`.
 
-**Dropped as duplicates of superpowers:** `tdd`, `diagnosing-bugs`, `implement`, `implement-spec`, `writing-for-agents`.
+**Dropped as duplicates of superpowers:** `tdd`, `diagnosing-bugs`, `implement`, `implement-spec`.
 
 **Ponytail** sits on top of all of it: lazy-senior-dev mode, always on via hook.

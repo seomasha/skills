@@ -1,6 +1,6 @@
 # Main flow: from idea to merged PR
 
-Status on 2026-12-29: the flow is complete. Phases 1 to 8 are built, and Sead does phase 9, Merge, by hand.
+Status on 2026-12-29: the flow is complete. Phases 1 to 8 are built, Sead does phase 9, Merge, by hand, and phase 10, Retro, uses an existing skill.
 
 This is the handoff document for any person or agent who continues this work. It separates what Sead has decided from what is only proposed. Do not treat a proposal as a decision.
 
@@ -11,7 +11,7 @@ A set of small, separate skills in this repo that take work from an idea to a me
 ## The flow
 
 Once per idea: **explore → spec → tasks**
-Once per task: **plan → implement → test → pull request → review → merge**
+Once per task: **plan → implement → test → pull request → review → merge → retro**
 
 | # | Phase | Does | Leaves behind | State |
 |---|---|---|---|---|
@@ -23,7 +23,8 @@ Once per task: **plan → implement → test → pull request → review → mer
 | 6 | Test | Check that the task works | `## Test result` in the plan, committed on the task's branch | Built: `/qa` |
 | 7 | Pull request | Open one PR for the task and wait for CI | PR linked to the task | Built: `/open-pr` |
 | 8 | Review | Review the PR: findings, danger, evidence, and whether a person must look | One posted review. `/implement` repairs the findings | Built: `/pr-review` |
-| 9 | Merge | Merge the PR, which ends the flow | Merged PR, closed task | By hand, no skill |
+| 9 | Merge | Merge the PR | Merged PR, closed task | By hand, no skill |
+| 10 | Retro | Find what made the task harder than needed, and propose fixes to the setup | A list of proposals. Sead picks | Reused: Matt Pocock's `/retro` |
 
 ## Decided
 
@@ -80,9 +81,12 @@ Once per task: **plan → implement → test → pull request → review → mer
 47. **A review in CI and one on a computer follow up on each other,** although they post under different names.
 48. **Merge has no skill.** Sead merges the PR by hand after the review.
 
+49. **Retro reuses Matt Pocock's `/retro`, unchanged.** It is not copied into this repo: `npx skills` installs and updates it. Sead starts it after the merge, when the task is complete, and names the task, because by default it reads only the current session. Sead's global `CLAUDE.md` also runs it at the end of each coding session that had a struggle. It only proposes.
+
 ## Proposed, not confirmed
 
 - A setup skill that runs once per project: lint and format hooks, checks for commit messages and PR text, a secret scanner, a PR template, and Claude hooks that block dangerous actions. Not designed yet.
+- `/retro` on a schedule, such as a cron job. Sead wants this later. Not designed yet.
 - A thin `/ship` skill that chains phases 4 to 8 for one task, and stops before the merge.
 - The phases between the approved plan and the merge run without a stop, except for Sead's own test in `/qa`.
 - Every phase reads and writes a file, a task or a PR, so a session can be cleared between phases or started at any phase.

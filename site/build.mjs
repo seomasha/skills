@@ -5,6 +5,7 @@ import groups from './briefs.mjs'
 import art from './art.mjs'
 
 const REPO = 'https://github.com/seomasha/skills'
+const MATT = 'https://github.com/mattpocock/skills'
 const site = fileURLToPath(new URL('.', import.meta.url))
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = site + 'dist/'
@@ -12,11 +13,19 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 
 const items = groups.flatMap(g => g.items)
 for (const i of items) {
+  if (i.path) {
+    i.command = `/${i.name}`
+    i.url = `${MATT}/blob/main/${i.path}/SKILL.md`
+    i.install = `npx skills add mattpocock/skills -g -s ${[i.name, ...i.needs ?? []].join(' ')}`
+    continue
+  }
   const skill = `plugins/${i.plugin}/skills/${i.name}/SKILL.md`
-  i.isSkill = existsSync(root + skill)
-  i.source = i.isSkill ? skill : `plugins/${i.plugin}/agents/${i.name}.md`
+  const isSkill = existsSync(root + skill)
+  if (isSkill) i.command = `/${i.plugin}:${i.name}`
+  i.source = isSkill ? skill : `plugins/${i.plugin}/agents/${i.name}.md`
+  i.url = `${REPO}/blob/main/${i.source}`
 }
-const listed = items.map(i => i.source).sort()
+const listed = items.filter(i => !i.path).map(i => i.source).sort()
 const actual = globSync(['plugins/*/skills/*/SKILL.md', 'plugins/*/agents/*.md'], { cwd: root }).sort()
 const missing = actual.filter(p => !listed.includes(p))
 const extra = listed.filter(p => !actual.includes(p))
@@ -71,7 +80,7 @@ ${sidebar()}
 })
 
 const skillPage = (i, next) => page({
-  title: `${i.title} · Skills by Sead Masetic`,
+  title: i.path ? `${i.title} by Matt Pocock` : `${i.title} · Skills by Sead Masetic`,
   description: i.tagline,
   className: 'skill',
   body: `<div class="scene"><img src="art/${i.name}.svg" alt=""></div>
@@ -80,8 +89,9 @@ ${sidebar(i)}
 <main>
   <h1>${esc(i.title)}</h1>
   <p class="tagline">${esc(i.tagline)}</p>
-  <p class="brief">${esc(i.brief)}</p>
-  <div class="actions">${i.isSkill ? copy(`/${i.plugin}:${i.name}`, `Copy /${i.plugin}:${i.name}`) : ''}<a href="${REPO}/blob/main/${i.source}">View on GitHub</a></div>
+  <p class="brief">${esc(i.brief)}</p>${i.path ? `
+  <p class="brief">Made by <a href="${MATT}">Matt Pocock</a>.</p>` : ''}
+  <div class="actions">${i.command ? copy(i.command, `Copy ${i.command}`) : ''}${i.install ? copy(i.install, 'Copy install command') : ''}<a href="${i.url}">View on GitHub</a></div>
   <h2 class="sr">How it works</h2>
   <ol>${i.steps.map(([name, text]) => `
     <li><h3>${esc(name)}</h3><p>${esc(text)}</p></li>`).join('')}

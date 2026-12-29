@@ -199,6 +199,16 @@ export default [
         ['Check', 'Find and fix every crooked line.'],
       ],
       art: { scene: 'beach', palette: 'teal', seed: 242 } },
+    { name: 'html-explainer', plugin: 'core', title: 'HTML Explainer',
+      tagline: 'See how it works instead of reading about it.',
+      brief: 'Turns code, a change, a plan or an idea into one web page with pictures and a single worked example. The page is one file that opens offline, on a computer or a phone.',
+      steps: [
+        ['Read', 'Take in the real source first.'],
+        ['Choose', 'Pick the picture that fits the subject.'],
+        ['Write', 'Follow one example from start to end.'],
+        ['Check', 'Look at it at desktop and phone size.'],
+      ],
+      art: { scene: 'bridge', palette: 'lime', seed: 253 } },
   ] },
   { title: 'Linear', items: [
     { name: 'ship-ticket', plugin: 'linear', title: 'Ship Ticket',

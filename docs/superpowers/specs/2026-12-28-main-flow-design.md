@@ -1,6 +1,6 @@
 # Main flow: from idea to merged PR
 
-Status on 2026-12-29: phases 1 to 8 are built. Phase 9, Merge, is next and is not designed yet.
+Status on 2026-12-29: the flow is complete. Phases 1 to 8 are built, and Sead does phase 9, Merge, by hand.
 
 This is the handoff document for any person or agent who continues this work. It separates what Sead has decided from what is only proposed. Do not treat a proposal as a decision.
 
@@ -23,7 +23,7 @@ Once per task: **plan → implement → test → pull request → review → mer
 | 6 | Test | Check that the task works | `## Test result` in the plan, committed on the task's branch | Built: `/qa` |
 | 7 | Pull request | Open one PR for the task and wait for CI | PR linked to the task | Built: `/open-pr` |
 | 8 | Review | Review the PR: findings, danger, evidence, and whether a person must look | One posted review. `/implement` repairs the findings | Built: `/pr-review` |
-| 9 | Merge | Merge the PR, which ends the flow | Merged PR, closed task | Next |
+| 9 | Merge | Merge the PR, which ends the flow | Merged PR, closed task | By hand, no skill |
 
 ## Decided
 
@@ -78,19 +78,19 @@ Once per task: **plan → implement → test → pull request → review → mer
 45. **A Mermaid diagram, before and after,** only when a flow, a data model or a structure changes.
 46. **Findings are repaired by `/implement`,** which reads them from the PR, one step per finding, `blocking` and `should-fix`. The PR comments are the only record. It trusts only the review and people with write access, and never answers or resolves a thread. Then `/qa` tests again, and `/open-pr` pushes and adds the `re-review` label, which starts the next review in CI. In a project without that workflow, the user runs `/pr-review`.
 47. **A review in CI and one on a computer follow up on each other,** although they post under different names.
+48. **Merge has no skill.** Sead merges the PR by hand after the review.
 
 ## Proposed, not confirmed
 
-- Name: `/merge`.
 - A setup skill that runs once per project: lint and format hooks, checks for commit messages and PR text, a secret scanner, a PR template, and Claude hooks that block dangerous actions. Not designed yet.
-- A thin `/ship` skill that chains phases 4 to 9 for one task, built last.
-- Sead approves the merge. The phases between the approved plan and the merge run without a stop, except for Sead's own test in `/qa`.
+- A thin `/ship` skill that chains phases 4 to 8 for one task, and stops before the merge.
+- The phases between the approved plan and the merge run without a stop, except for Sead's own test in `/qa`.
 - Every phase reads and writes a file, a task or a PR, so a session can be cleared between phases or started at any phase.
 - More sections in `docs/agents/flow.md`: base branch and project rules.
 
 ## How to build each skill
 
-Repeat this for one phase at a time, in flow order. Merge is next.
+Repeat this for one skill at a time. Every phase that needs a skill has one.
 
 1. Read this file, the `SKILL.md` of `explore`, `spec`, `create-tasks`, `plan-task`, `implement`, `qa`, `open-pr` and `pr-review` in `plugins/core/skills/` as the style reference, and the existing material listed below.
 2. Discuss it with Sead: three to five real options, with a recommendation, then small rounds of at most three questions.
@@ -124,7 +124,6 @@ The merge to `main` publishes the site. Check the live page after the deploy.
 | Test | `/qa`, `superpowers:verification-before-completion` |
 | Pull request | `/ship-ticket` phase 7 |
 | Review | `/pr-review`, Matt Pocock's `code-review` |
-| Merge | `superpowers:finishing-a-development-branch` |
 
 ## Sead's preferences for skills
 

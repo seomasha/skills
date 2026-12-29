@@ -1,6 +1,6 @@
 ---
 name: ai-slop
-description: Use when the user runs /ai-slop to check whether a website project looks vibe-coded or AI-generated instead of properly engineered (missing 404, privacy policy, robots.txt, OG image, template copy, default purple gradients, leftover placeholders).
+description: Checks whether a website project looks vibe-coded or AI-generated instead of properly engineered (missing 404, privacy policy, robots.txt, OG image, template copy, default purple gradients, leftover placeholders).
 disable-model-invocation: true
 allowed-tools: Read Glob Grep Bash Write Edit
 ---

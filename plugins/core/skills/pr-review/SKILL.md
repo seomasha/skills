@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Use when the user asks to review a GitHub pull request — "/pr-review", "/pr-review 42", "review PR 42", "review this PR", "re-review", "check if they addressed the comments" — including follow-up runs on a PR already reviewed.
+description: Use when the user asks to review a GitHub pull request — "review PR 42", "review this PR", "re-review", "check if they addressed the comments" — including follow-up runs on a PR already reviewed.
 ---
 
 # PR Review

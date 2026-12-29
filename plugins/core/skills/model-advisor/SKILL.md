@@ -3,8 +3,7 @@ name: model-advisor
 description: >
   Reads an implementation plan and recommends the best LLM model for each task.
   Brutally honest — recommends local Ollama models when they can genuinely handle
-  the task, Claude only when the task actually needs it. Triggers on: "/model-advisor",
-  "which model should I use", "model recommendation", "what model for this task",
+  the task, Claude only when the task actually needs it. Triggers on: "which model should I use", "model recommendation", "what model for this task",
   "recommend model for plan".
 allowed-tools: Read Glob Grep Bash
 ---

@@ -1,6 +1,6 @@
 ---
 name: qa
-description: Use when asked to test a finished task or a running web app like a real user — "/qa <task>", "/qa", "/qa <url>", "/qa <flow>", "test it like a user", "smoke-test", "click through it", "find bugs in the app". A fresh agent tests first, then the user gets short steps to confirm by hand. Not for unit tests or code review.
+description: Use when asked to test a finished task or a running web app like a real user — "test it like a user", "smoke-test", "click through it", "find bugs in the app". A fresh agent tests first, then the user gets short steps to confirm by hand. Not for unit tests or code review.
 argument-hint: "[ticket, task file, plan file, URL or flow]"
 ---
 

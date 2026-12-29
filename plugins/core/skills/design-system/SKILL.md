@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Use when the user wants a design-system.md documenting a company's website look, feel, UX and motion (e.g. "/design-system Apple", "extract Stripe's design tokens", "document how Linear's site feels").
+description: Use when the user wants a design-system.md documenting a company's website look, feel, UX and motion (e.g. "extract Stripe's design tokens", "document how Linear's site feels").
 ---
 
 # Design System Extraction

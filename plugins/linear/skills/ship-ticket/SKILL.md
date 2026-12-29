@@ -1,6 +1,6 @@
 ---
 name: ship-ticket
-description: Use when user says /ship-ticket or wants to ship a Linear ticket from backlog to merged PR — orchestrates branch, brainstorm, parallel subagents, CI, PR creation, and Linear update
+description: Use when the user wants to ship a Linear ticket from backlog to merged PR — orchestrates branch, brainstorm, parallel subagents, CI, PR creation, and Linear update
 ---
 
 # Ship Ticket

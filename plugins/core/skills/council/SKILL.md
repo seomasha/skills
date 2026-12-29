@@ -1,6 +1,6 @@
 ---
 name: council
-description: Stress-test a business idea with a four-agent council (Believer, Skeptic, Investor argue in parallel, then a Judge rules). Triggers on: /council, "run the council", "council this idea", "should I build this", "stress-test my business idea".
+description: Stress-test a business idea with a four-agent council (Believer, Skeptic, Investor argue in parallel, then a Judge rules). Triggers on: "run the council", "council this idea", "should I build this", "stress-test my business idea".
 ---
 
 # Council

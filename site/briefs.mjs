@@ -68,6 +68,17 @@ export default [
         ['Repair', 'Failures go back to Implement, then test again.'],
       ],
       art: { scene: 'road', palette: 'night', seed: 61 } },
+    { name: 'open-pr', plugin: 'core', title: 'Open PR',
+      tagline: 'Hand over the work with the proof attached.',
+      brief: 'Opens the pull request for a tested task and fills it with what a reviewer needs: the promises, the proof and the screenshots. Nothing leaves your computer before a check for secrets and broken rules.',
+      steps: [
+        ['Read', 'Take in the test result, and stop if it is not good enough.'],
+        ['Check', 'Look for conflicts, broken rules and leaked secrets.'],
+        ['Open', 'Push the branch and write the pull request.'],
+        ['Watch', 'Wait for the automatic checks, and read any failure.'],
+        ['Finish', 'Move the ticket to review.'],
+      ],
+      art: { scene: 'bridge', palette: 'dusk', seed: 186 } },
   ] },
   { title: 'Core', items: [
     { name: 'council', plugin: 'core', title: 'Council',

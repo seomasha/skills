@@ -209,6 +209,17 @@ export default [
         ['Check', 'Look at it at desktop and phone size.'],
       ],
       art: { scene: 'bridge', palette: 'lime', seed: 253 } },
+    { name: 'explainer-video', plugin: 'core', title: 'Explainer Video',
+      tagline: 'Press play instead of explaining it again.',
+      brief: 'Turns code, a feature or an idea into a short video with a voice, moving pictures and captions. You agree on the script first, and it is made on your own computer.',
+      steps: [
+        ['Read', 'Take in the real source first.'],
+        ['Script', 'Agree on the words and the pictures.'],
+        ['Build', 'Make the scenes, each timed to the voice.'],
+        ['Check', 'Look at a still of every moment.'],
+        ['Render', 'Get the video and its captions.'],
+      ],
+      art: { scene: 'city', palette: 'dusk', seed: 264 } },
   ] },
   { title: 'Linear', items: [
     { name: 'ship-ticket', plugin: 'linear', title: 'Ship Ticket',

@@ -1,6 +1,6 @@
 # Main flow: from idea to merged PR
 
-Status on 2026-12-28: phases 1 to 7 are built. Phase 8, Review, is next. Phases 8 and 9 are not designed yet.
+Status on 2026-12-29: phases 1 to 8 are built. Phase 9, Merge, is next and is not designed yet.
 
 This is the handoff document for any person or agent who continues this work. It separates what Sead has decided from what is only proposed. Do not treat a proposal as a decision.
 
@@ -22,8 +22,8 @@ Once per task: **plan → implement → test → pull request → review → mer
 | 5 | Implement | Build one task | Commits on the task's branch | Built: `/implement` |
 | 6 | Test | Check that the task works | `## Test result` in the plan, committed on the task's branch | Built: `/qa` |
 | 7 | Pull request | Open one PR for the task and wait for CI | PR linked to the task | Built: `/open-pr` |
-| 8 | Review | Review the PR | Findings, then fixes | Next. `/pr-review` exists |
-| 9 | Merge | Merge the PR, which ends the flow | Merged PR, closed task | Not started |
+| 8 | Review | Review the PR: findings, danger, evidence, and whether a person must look | One posted review. `/implement` repairs the findings | Built: `/pr-review` |
+| 9 | Merge | Merge the PR, which ends the flow | Merged PR, closed task | Next |
 
 ## Decided
 
@@ -71,6 +71,14 @@ Once per task: **plan → implement → test → pull request → review → mer
 39. **It moves the ticket to review only after the checks pass,** and never closes it. It works with GitHub only, like `/pr-review`.
 40. **Installing hooks is not part of this phase,** because it happens once per project. `/open-pr` uses the hooks a project has and never skips one.
 
+41. **`/pr-review` is the Review phase.** Its engine stays as it was: specialists, one verifier per finding, a re-review. It works on any GitHub PR, also one that did not come from this flow. Everything new is in the one posted summary, not in a second skill or a web page.
+42. **Danger is separate from the verdict.** The verdict says if the code is right. Danger (low, medium, high) says how bad a missed mistake would be, from facts: what it touches, how far it reaches, what a revert does not undo.
+43. **A person must look when danger is high, a criterion is not proven, or a question is open.** Medium danger alone does not need one. The review names one to three places and the question to answer at each. It never approves or merges.
+44. **The review checks the proof and does not test the product again.** Proof counts only if no product code changed after the tested commit. A criterion without proof is not a finding. It runs a targeted test only when in doubt, and never code from someone without write access.
+45. **A Mermaid diagram, before and after,** only when a flow, a data model or a structure changes.
+46. **Findings are repaired by `/implement`,** which reads them from the PR, one step per finding, `blocking` and `should-fix`. The PR comments are the only record. It trusts only the review and people with write access, and never answers or resolves a thread. Then `/qa` tests again, and `/open-pr` pushes and adds the `re-review` label, which starts the next review in CI. In a project without that workflow, the user runs `/pr-review`.
+47. **A review in CI and one on a computer follow up on each other,** although they post under different names.
+
 ## Proposed, not confirmed
 
 - Name: `/merge`.
@@ -78,15 +86,13 @@ Once per task: **plan → implement → test → pull request → review → mer
 - A thin `/ship` skill that chains phases 4 to 9 for one task, built last.
 - Sead approves the merge. The phases between the approved plan and the merge run without a stop, except for Sead's own test in `/qa`.
 - Every phase reads and writes a file, a task or a PR, so a session can be cleared between phases or started at any phase.
-- A failed review sends the task back to Implement.
 - More sections in `docs/agents/flow.md`: base branch and project rules.
-- A reviewer that did not write the code, for phase 8.
 
 ## How to build each skill
 
-Repeat this for one phase at a time, in flow order. Review is next.
+Repeat this for one phase at a time, in flow order. Merge is next.
 
-1. Read this file, the `SKILL.md` of `explore`, `spec`, `create-tasks`, `plan-task`, `implement`, `qa` and `open-pr` in `plugins/core/skills/` as the style reference, and the existing material listed below.
+1. Read this file, the `SKILL.md` of `explore`, `spec`, `create-tasks`, `plan-task`, `implement`, `qa`, `open-pr` and `pr-review` in `plugins/core/skills/` as the style reference, and the existing material listed below.
 2. Discuss it with Sead: three to five real options, with a recommendation, then small rounds of at most three questions.
 3. Show a short design in the chat and wait for a yes.
 4. If the skill needs more than a couple of files, write its plan with `superpowers:writing-plans` in `docs/superpowers/plans/`. Each skill gets its own plan, because each is designed separately.
@@ -134,7 +140,7 @@ The merge to `main` publishes the site. Check the live page after the deploy.
 claude --plugin-dir /path/to/skills/plugins/core
 ```
 
-Then type `/core:<skill>`. For an automatic run, add `-p "<prompt>" --output-format stream-json --verbose` and check which tools and agents it used. Such a run does not exit while a server it started is alive, and `/qa` leaves one running for the user's part. Set a time limit, and stop that server yourself.
+Then type `/core:<skill>`. For an automatic run, add `-p "<prompt>" --output-format stream-json --verbose` and check which tools and agents it used. Such a run does not exit while a server it started is alive, and `/qa` leaves one running for the user's part. Set a time limit, and stop that server yourself. Such a run also follows Sead's global rules and can save the fake project to the real wiki: add `--append-system-prompt "This is a test run. Never save anything to the wiki."`
 
 ## Known loose ends
 
@@ -146,4 +152,5 @@ Then type `/core:<skill>`. For an automatic run, add `-p "<prompt>" --output-for
 - `/implement` was tested on small local projects only. It has not read a real Linear or Jira ticket, and the third try on `opus` has not happened in a test.
 - `/qa` was tested on a small web app in Chrome and a command line tool. It has not used a project's own Playwright, written to a real ticket, or tested an L task on `opus`.
 - `/open-pr` was tested on a private GitHub repo with local task files. It has not moved a real Linear or Jira ticket, met a project's own hooks or secret scanner, or run a check again after an outside failure.
+- `/pr-review` was tested on a small private repo from a computer. The new version has not run in CI yet, has not read a real Linear or Jira ticket, and has not met an answered open question, a "won't fix" reply or a comment from a stranger.
 - Test projects must be outside `~/.claude`, because Claude Code blocks file writes there.

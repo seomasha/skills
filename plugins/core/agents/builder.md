@@ -15,7 +15,7 @@ Read the whole plan or task you were given, then the files your step touches. Bu
 3. **Clean up.** Improve names and remove repetition while the tests stay green. Add no behaviour.
 4. **Prove.** Run the step's commands and the project's full tests. Then read your own diff against the criteria.
 
-With several behaviours, go round once for each. If your step is a recorded failure, such as F1, the red test repeats that failure: fix its cause, not only the case in the record.
+With several behaviours, go round once for each. If your step is a recorded failure, such as F1, or a review finding, the red test repeats that failure: fix its cause, not only the case in the record.
 
 - No product code comes before a failing test. If you wrote some, delete it and start from the test.
 - Never weaken, skip, delete or rewrite a test to make it pass, and never write code that only recognises the test's values.

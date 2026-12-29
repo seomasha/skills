@@ -119,10 +119,12 @@ When the checks pass, or the project has none, and the pull request is not a dra
 - **A ticket**: add the link to the pull request, unless the tracker already shows it, and move the ticket to the status for work in review. If there is no such status, leave it.
 - **A task file**: if it is not tracked, set its `Status` to `in review`. If it is tracked, leave it, because a new commit would start the checks again.
 
+**Ask for the next review** if the pull request already has a review that contains `<!-- pr-review:v1 -->` on an older commit, and the project has both a `re-review` label (`gh label list`) and a workflow in `.github/workflows/` that runs `pr-review` when a label is added: `gh pr edit <number> --add-label re-review`. CI then reviews again and removes the label. Without that workflow, do not add the label: nothing would react to it.
+
 In chat, give:
 
 - **Pull request**: the link, and whether it is ready or a draft.
 - **Checks**: passed, failed or none, with each failure in one line.
 - **For you to know**: what was not tested, and what was already broken before this task.
 
-If it is ready and the checks pass, suggest `/pr-review` with its number. If it is a draft, say what it still needs.
+If it is ready and the checks pass, suggest `/pr-review` with its number, or say that CI reviews it if you added the label or a review workflow already runs. If it is a draft, say what it still needs.

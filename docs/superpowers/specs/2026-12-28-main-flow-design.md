@@ -83,9 +83,11 @@ Once per task: **plan → implement → test → pull request → review → mer
 
 49. **Retro reuses Matt Pocock's `/retro`, unchanged.** It is not copied into this repo: `npx skills` installs and updates it. Sead starts it after the merge, when the task is complete, and names the task, because by default it reads only the current session. Sead's global `CLAUDE.md` also runs it at the end of each coding session that had a struggle. It only proposes.
 
+50. **`/ai-setup` prepares a repo for this flow.** It writes `docs/agents/flow.md`, the instructions, standards, glossary and debt list, and turns on `core` and `ponytail`, after Sead approves one blueprint in the chat. Its spec is `2026-12-30-ai-setup-design.md`. It does not touch the code side.
+
 ## Proposed, not confirmed
 
-- A setup skill that runs once per project: lint and format hooks, checks for commit messages and PR text, a secret scanner, a PR template, and Claude hooks that block dangerous actions. Not designed yet.
+- A `/setup` skill for the code side of a project: architecture, folders, lint, checks for commit messages and PR text, a secret scanner and a PR template. Sead decides from real use of `/ai-setup` whether it is needed.
 - `/retro` on a schedule, such as a cron job. Sead wants this later. Not designed yet.
 - A thin `/ship` skill that chains phases 4 to 8 for one task, and stops before the merge.
 - The phases between the approved plan and the merge run without a stop, except for Sead's own test in `/qa`.
@@ -156,4 +158,5 @@ Then type `/core:<skill>`. For an automatic run, add `-p "<prompt>" --output-for
 - `/qa` was tested on a small web app in Chrome and a command line tool. It has not used a project's own Playwright, written to a real ticket, or tested an L task on `opus`.
 - `/open-pr` was tested on a private GitHub repo with local task files. It has not moved a real Linear or Jira ticket, met a project's own hooks or secret scanner, or run a check again after an outside failure.
 - `/pr-review` was tested on a small private repo from a computer. The new version has not run in CI yet, has not read a real Linear or Jira ticket, and has not met an answered open question, a "won't fix" reply or a comment from a stranger.
+- `/ai-setup` was tested on an empty repo and on copies of two existing repos. It has not written a format hook, a glossary, an `.mcp.json` or a project skill in a test. Its deny list blocks edits of `.env` only, not of files such as `.env.local`.
 - Test projects must be outside `~/.claude`, because Claude Code blocks file writes there.

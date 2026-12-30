@@ -1,6 +1,6 @@
 # `/ai-setup`: prepare a repo for work with AI
 
-Status: draft. Sead approved the design in chat on 2026-12-30 and reviews this file next.
+Status: approved by Sead on 2026-12-30.
 Based on commit `9bc60b2`.
 
 ## Goal

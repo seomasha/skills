@@ -48,6 +48,7 @@ Show this in the chat, with one row for every part in "The parts":
 
 Below the table, list:
 
+- each hard rule for `CLAUDE.md`, with the file or answer that supports it
 - each proposed coding standard, with its example file
 - each glossary word whose meaning you are not sure of
 - what you will remove or replace in text that is already there, before and after
@@ -56,7 +57,7 @@ Ask for approval or changes, and wait. Do not save the blueprint as a file. If e
 
 ### 4. Write
 
-Write only the approved rows.
+Write only the approved rows, and no rule that the blueprint did not show.
 
 - Merge into files that exist. Keep every setting, hook, plugin and rule that is already there.
 - Change text that a person wrote only as the blueprint showed it.

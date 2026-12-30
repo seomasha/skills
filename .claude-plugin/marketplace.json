@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "core",
-      "description": "Project-agnostic tools: /ai-workflow-analyzer, /ai-slop, /ascii-diagram, /council, /design-system, /explore, /html-explainer, /explainer-video, /model-advisor, /pr-review, /spec, /create-tasks, /plan-task, /implement, /qa, /open-pr.",
+      "description": "Project-agnostic tools: /ai-workflow-analyzer, /ai-slop, /ascii-diagram, /council, /design-system, /explore, /html-explainer, /explainer-video, /model-advisor, /pr-review, /security-audit, /spec, /create-tasks, /plan-task, /implement, /qa, /open-pr.",
       "source": "./plugins/core",
       "category": "productivity"
     },

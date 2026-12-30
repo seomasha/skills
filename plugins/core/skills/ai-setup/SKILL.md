@@ -22,7 +22,7 @@ Write down each service, language and tool the repo uses, with the file that pro
 node "${CLAUDE_SKILL_DIR}/../ai-workflow-analyzer/inventory.mjs" --find <word> <word>
 ```
 
-A result that only mentions the word is not a match.
+A result that only mentions the word is not a match. If the search does not run, propose no plugin beyond the default ones and those the repo already names, and never name one from memory.
 
 Compare what the AI files say with the code. A command that is gone, a dead link or a wrong path is out of date and belongs in the blueprint. A part that is still correct stays as it is, even if you would write it another way.
 
@@ -44,7 +44,7 @@ Show this in the chat, with one row for every part in "The parts":
 | Project skills and agents | none | none | No repeated job found |
 ```
 
-"Why" names the file or the user's answer that supports the row. `core`, `ponytail` and the safety rules are the default and need no proof. A part that needs nothing says "keep" or "none".
+"Why" names the file or the user's answer that supports the row. Something you could not check is not a proposal: keep that part as it is, and say below the table what you could not check. `core`, `ponytail` and the safety rules are the default and need no proof. A part that needs nothing says "keep" or "none".
 
 Below the table, list:
 

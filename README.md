@@ -4,7 +4,7 @@ My Claude Code marketplace. Only skills I wrote live here. Everything else is pu
 
 Browse them all at [seomasha.github.io/skills](https://seomasha.github.io/skills/). `site/build.mjs` builds it on every push to `main`. A new skill or agent needs a short brief in `site/briefs.mjs`, or the build fails. Matt Pocock's skills that I use most are listed too, with credit and a link to his repo. Preview: `node site/build.mjs && open site/dist/index.html`.
 
-The idea-to-merge flow is being split into separate skills. Decisions and next steps: [main flow spec](docs/superpowers/specs/2026-12-28-main-flow-design.md).
+The [main flow](#main-flow-from-idea-to-pull-request) takes an idea to a pull request in separate skills. Why it works this way: [main flow spec](docs/superpowers/specs/2026-12-28-main-flow-design.md).
 
 ## Install
 
@@ -18,10 +18,46 @@ Update: `/plugin update` (or `/plugin marketplace update smasetic`).
 
 ## Plugins
 
-| Plugin   | Skills                                                                                                                                                                                                                                                                                                                      | Scope                  |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| `core`   | `/ai-setup` prepare a new or existing repo for work with AI: `CLAUDE.md`, coding standards, glossary, tech debt list, flow settings, plugins, MCP servers and hooks, each with the file that proves it is needed; you approve one overview before it writes anything · `/ai-workflow-analyzer` compare what each plugin, skill, agent and MCP server costs in tokens with how much you use it, find duplicates and misplaced tools, and suggest marketplace plugins that fit the project · `/ai-slop` score a website for vibe-coded tells (missing 404/privacy/robots/OG, placeholder copy, purple gradients) and generate the missing files · `/ascii-diagram [what to draw]` draw a flow, sequence, structure, state or data diagram as text, with a script that finds every crooked border and arrow · `/council <idea>` Believer, Skeptic, Investor argue in parallel, a Judge rules pursue / change / drop · `/design-system <company>` open the site in Chrome, extract computed colors/fonts/spacing/motion tokens + research UX principles, write design-system.md · `/explore <topic>` think any topic through, code or not: frame, open, close, challenge, land, with parallel `researcher` agents for the reading · `/html-explainer [what to explain]` one offline HTML page that explains code, a change, a plan or an idea with pictures and one worked example, checked with desktop and phone screenshots · `/explainer-video [what to explain]` a short narrated MP4 with captions: scenes in one HTML file, timed to the voice and rendered with Chrome and ffmpeg · `/model-advisor` cheapest model per plan task · `/security-audit [folder]` find security problems and prove each one: the current OWASP lists read live, package, secret, CI and Docker scanners, a code review of every entry point, and the results of Anthropic's `claude-security` deep scan when you have run it; reports only · `/spec [topic or notes file]` turn an idea or discussion into one spec a product person can read and a builder can build from (files that change, before and after diagrams), checked by a `cold-reader` agent · `/create-tasks [spec file]` split an approved spec into tasks an agent can build and prove alone, with blockers and sizes, published to Linear, Jira or local files (`docs/agents/flow.md` holds the tracker and definition of done) · `/plan-task <ticket or task file>` plan one task against today's code: files, steps, full tests and a model per step, checked by a `cold-reader` agent and committed on the task's branch · `/implement <ticket, task file or plan file>` build one task from its approved plan, test first: one `builder` agent per step on the step's model, each result checked against the plan and the spec, one commit per step; also repairs failures from `/qa` and findings from `/pr-review` · `/qa <ticket, task file, plan file or URL>` test a built task like a real user: a fresh `tester` agent proves each criterion and tries to break it, then you confirm short steps by hand, and the result is committed in the plan; with a URL or nothing, test a whole web app and write QA-REPORT.md · `/open-pr [ticket, task file or plan file]` open the pull request for a tested task: checks for conflicts, lint and secrets before the push, fills in the project's template or its own with the proof and screenshots, waits for CI, moves the ticket to review, and asks for a re-review after a repair · `/pr-review [number]` review a pull request: verified findings only, plus merge danger (low, medium, high), a before and after diagram, the proof for each acceptance criterion, and whether a person has to look; `/implement` repairs the findings, and a second run checks the fixes | user                   |
-| `linear` | `/ship-ticket` Linear ticket → branch → plan → parallel subagents → CI → PR → Linear update                                                                                                                                                                                                                                 | project (needs Linear) |
+| Plugin   | What it holds                                     | Scope                  |
+| -------- | ------------------------------------------------- | ---------------------- |
+| `core`   | The 18 skills below, and the agents they use      | user                   |
+| `linear` | `/ship-ticket`: one Linear ticket to a merged PR  | project (needs Linear) |
+
+### Main flow: from idea to pull request
+
+Once per idea: `/explore` → `/spec` → `/create-tasks`<br>
+Once per task: `/plan-task` → `/implement` → `/qa` → `/open-pr` → `/pr-review`, then you merge.
+
+| Skill           | What it does                                                                                 |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| `/explore`      | Think any topic through, code or not, until the findings and decisions are clear             |
+| `/spec`         | Turn an idea or discussion into one spec that product people and builders can both use       |
+| `/create-tasks` | Split an approved spec into small tasks, published to Linear, Jira or local files            |
+| `/plan-task`    | Plan one task against today's code: files, steps, tests and a model per step                 |
+| `/implement`    | Build the approved plan, test first, one agent per step; also repairs QA and review findings |
+| `/qa`           | Test a built task, or a whole web app, like a real user                                      |
+| `/open-pr`      | Check for conflicts, lint and secrets, open the PR with its proof, then wait for CI          |
+| `/pr-review`    | Post verified findings, how dangerous the change is, and whether a person has to look        |
+
+### Repo setup and health
+
+| Skill                   | What it does                                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------------------- |
+| `/ai-setup`             | Prepare a repo for work with AI; you approve one overview before it writes anything            |
+| `/ai-workflow-analyzer` | Compare what your Claude Code tools cost with how much you use them, and suggest plugins       |
+| `/security-audit`       | Find and prove security problems, using the current OWASP lists and scanners; reports only     |
+| `/ai-slop`              | Score a website for signs of rushed AI work, and offer to add the missing files                |
+| `/model-advisor`        | Name the cheapest model that can do each task in a plan                                        |
+
+### Explain and research
+
+| Skill              | What it does                                                                      |
+| ------------------ | --------------------------------------------------------------------------------- |
+| `/ascii-diagram`   | Draw a diagram as text, with a script that finds crooked borders and arrows       |
+| `/html-explainer`  | Explain code, a change, a plan or an idea on one offline HTML page                |
+| `/explainer-video` | Make a short narrated MP4 with captions                                           |
+| `/council`         | Three agents argue over a business idea, then a Judge says pursue, change or drop |
+| `/design-system`   | Measure a company's website in Chrome and write `design-system.md`                |
 
 ## Status line
 
@@ -111,8 +147,8 @@ brainstorming → writing-plans → subagent-driven-development → verification
 | After a PR is merged and the task is complete          | `retro` (needs `writing-for-agents`)                                             |
 | Not sure which                                         | `ask-matt`                                                                       |
 
-Typical chain: `/grill-me` → `to-tickets` → per ticket `/ship-ticket` (superpowers runs inside) → `code-review` → `retro`.
+Typical chain: the [main flow](#main-flow-from-idea-to-pull-request), then `retro` after the merge.
 
-**Dropped as duplicates of superpowers:** `tdd`, `diagnosing-bugs`, `implement`, `implement-spec`.
+**Matt Pocock's skills I dropped as duplicates of superpowers:** `tdd`, `diagnosing-bugs`, `implement`, `implement-spec`.
 
 **Ponytail** sits on top of all of it: lazy-senior-dev mode, always on via hook.

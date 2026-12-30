@@ -33,7 +33,7 @@ gh api --paginate "repos/$REPO/issues/$N/comments"   # answers to open questions
 
 **Spec** — the PR body, plus the task, spec and plan it links to. Read files with `git show FETCH_HEAD:path`, and a ticket with the tracker's own tools; if one cannot be read, work from the PR body. The **criteria** are the acceptance criteria in these. When the PR body words a criterion differently from the spec, the spec wins. No links and an empty or boilerplate-only body → spec axis is skipped silently.
 
-**Conventions** — root `CLAUDE.md` plus any `CLAUDE.md` in directories the diff touches; `CONTRIBUTING.md`/`CODING_STANDARDS.md` if present.
+**Conventions** — root `CLAUDE.md` plus any `CLAUDE.md` in directories the diff touches; `CONTRIBUTING.md`/`CODING_STANDARDS.md`/`CODING-STANDARDS.md` if present.
 
 ## 2. Specialists (6 in parallel)
 
